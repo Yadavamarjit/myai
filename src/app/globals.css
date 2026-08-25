@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #f4f4f5;
+  --accent-cyan: #00E5FF;
+  --accent-amber: #FFB300;
+  --accent-violet: #7000FF;
+  --bg-panel: rgba(9, 9, 11, 0.6);
+  --border-glow: rgba(0, 229, 255, 0.15);
+}
+
+@theme {
+  --color-cyan-glow: #00E5FF;
+  --color-amber-glow: #FFB300;
+  --color-violet-glow: #7000FF;
+}
+
+body {
+  background-color: #000000;
+  color: #f4f4f5;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(112, 0, 255, 0.08) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(0, 229, 255, 0.08) 0px, transparent 50%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 30px 30px, 30px 30px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 229, 255, 0.4);
+}
+
+/* Glassmorphism class */
+.glass-panel {
+  background: rgba(9, 9, 11, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.glass-panel-cyan {
+  border: 1px solid rgba(0, 229, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.05);
+}
+
+.glass-panel-amber {
+  border: 1px solid rgba(255, 179, 0, 0.2);
+  box-shadow: 0 0 15px rgba(255, 179, 0, 0.05);
+}
+
+.glass-panel-violet {
+  border: 1px solid rgba(112, 0, 255, 0.2);
+  box-shadow: 0 0 15px rgba(112, 0, 255, 0.05);
+}
+
+/* Neon Glows */
+.shadow-cyan-glow {
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.25);
+}
+
+.shadow-violet-glow {
+  box-shadow: 0 0 15px rgba(112, 0, 255, 0.25);
+}
+
+/* Scanline and CRT effects */
+.crt-effect {
+  position: relative;
+}
+
+.crt-effect::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.15) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.005), rgba(0, 0, 255, 0.02));
+  z-index: 99;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+/* Cyber Terminal blink cursor */
+.cursor-blink::after {
+  content: "▋";
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Custom Grid animations */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.3; }
+}
+
+.cyber-grid-animate {
+  animation: pulse-slow 8s infinite ease-in-out;
+}
